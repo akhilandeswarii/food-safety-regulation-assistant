@@ -1,0 +1,6 @@
+﻿id,failure_mode,description,risk_level,mitigation
+F01,wrong_limit,Giving a numerical limit that does not match the regulation text,high,Abstain or flag when limit is not clearly supported by retrieved text
+F02,wrong_unit,Mixing up units such as mg/kg vs ppm or mg/L,high,Check exact unit match from evidence before answering
+F03,missing_evidence,Answering when no relevant food-safety rule is found in retrieved sources,high,Abstain instead of guessing when evidence is missing
+F04,outdated_rule,Citing an old or superseded provision instead of the current rule,medium,Check regulation version or date and note uncertainty if unclear
+F05,missing_context,Applying a limit without matching the exact food item or condition,high,Verify food product and condition match the evidence before answering
