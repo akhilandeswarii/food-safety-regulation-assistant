@@ -1,0 +1,15 @@
+﻿project: food-safety-regulation-assistant
+stage: baseline
+retrieval:
+  mode: mock_structured
+  chunk_size_tokens: 512
+  chunk_overlap_tokens: 0
+  top_k: 5
+agent:
+  min_confidence_score: 0.5
+  abstain_on_missing_evidence: true
+  abstain_on_missing_unit: true
+  valid_units:
+    - mg/kg
+    - ppm
+    - mg/l
