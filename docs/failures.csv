@@ -1,6 +1,11 @@
 ﻿id,failure_mode,description,risk_level,mitigation
 F01,wrong_limit,Giving a numerical limit that does not match the regulation text,high,Abstain or flag when limit is not clearly supported by retrieved text
-F02,wrong_unit,Mixing up units such as mg/kg vs ppm or mg/L,high,Check exact unit match from evidence before answering
+F02,wrong_unit,Mixing up units such as mg/kg vs ppm or mg/L vs mg/kg,high,Check exact unit match from evidence before answering
 F03,missing_evidence,Answering when no relevant food-safety rule is found in retrieved sources,high,Abstain instead of guessing when evidence is missing
-F04,outdated_rule,Citing an old or superseded provision instead of the current rule,medium,Check regulation version or date and note uncertainty if unclear
+F04,outdated_rule,Citing an old or superseded provision instead of the current rule,high,Check regulation version or date and note uncertainty if unclear
 F05,missing_context,Applying a limit without matching the exact food item or condition,high,Verify food product and condition match the evidence before answering
+F06,conversion_error,Making an arithmetic or rounding mistake converting ppb to ppm or percent to mg/kg,high,Preserve original regulation unit and show explicit verified conversion only if exact
+F07,dry_vs_wet_basis,Applying a dry-weight limit to a ready-to-eat product or vice versa,high,Confirm basis of expression from the retrieved passage before answering
+F08,table_misread,Reading the wrong row or column from a dense regulatory limit table,high,Require chunk-level provenance and exact entity/food-category verification
+F09,broad_category_confusion,Applying a general beverage or dairy limit to infant formula or a restricted sub-type,high,Check specific food sub-category and ask for clarification if ambiguous
+F10,missing_unit,Returning a bare number without its corresponding unit from an incomplete passage,high,Abstain or flag when a numerical value lacks an explicit unit
