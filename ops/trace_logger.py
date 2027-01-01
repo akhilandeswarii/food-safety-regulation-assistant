@@ -2,6 +2,7 @@
 import time
 from pathlib import Path
 from agent.pipeline import run_pipeline
+from ops.pii_redactor import redact_pii
 
 TRACE_FILE = Path("ops/traces.jsonl")
 
@@ -11,7 +12,7 @@ def run_with_trace(query: str) -> dict:
     latency_ms = round((time.perf_counter() - start) * 1000, 2)
 
     record = {
-        "query": query,
+        "query": redact_pii(query),
         "route": result["route"],
         "grade": result["grade"],
         "citation_count": len(result["citations"]),
@@ -23,5 +24,5 @@ def run_with_trace(query: str) -> dict:
     return result
 
 if __name__ == "__main__":
-    print(run_with_trace("What is the safe limit for Substance X in Food Y?"))
-    print(f"Saved trace to {TRACE_FILE}")
+    print(run_with_trace("Email me at test@example.com: What is the safe limit for Substance X in Food Y?"))
+    print(f"Saved redacted trace to {TRACE_FILE}")
