@@ -1,0 +1,10 @@
+﻿# Default owners for shared files (eval, docs, config)
+* @akhilandeswarii
+
+# Agentic Engineering (Router, Grader, Tools, Citations, Ops)
+/agent/ @akhilandeswarii
+/ops/ @akhilandeswarii
+
+# Retrieval Engineering (Parsing, Chunking, Hybrid Search, GraphRAG)
+# Replace @teammate-github-username with your teammate's actual GitHub handle later
+/retrieval/ @akhilandeswarii
